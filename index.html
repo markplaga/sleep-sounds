@@ -7,7 +7,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#2a0f14">
 <meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sleep">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -42,6 +44,24 @@
     <div class="slide"><label for="mix">Balance</label><input id="mix" type="range" min="0" max="100" value="50"><span>Background</span><span>Music</span></div>
     <div class="slide"><label for="tone">Tone</label><input id="tone" type="range" min="0" max="100" value="50"><span>Darker</span><span>Brighter</span></div>
     <label class="check" for="soften"><input id="soften" type="checkbox" checked><span>Settle over time<small>Gets quieter, darker and sparser over the first hour</small></span></label>
+
+    <button id="installNow" type="button" class="wide" hidden>Install app</button>
+    <details id="installIos" hidden>
+      <summary>Install on this iPhone or iPad</summary>
+      <ol>
+        <li>Open this page in Safari, if it isn't already.</li>
+        <li>Tap Share. On newer versions it's inside the ••• menu.</li>
+        <li>Choose Add to Home Screen, then Add. If you see Open as Web App, leave it on.</li>
+      </ol>
+    </details>
+    <details id="installAndroid" hidden>
+      <summary>Install on this phone</summary>
+      <ol>
+        <li>Open this page in Chrome, if it isn't already.</li>
+        <li>Open the ⋮ menu and tap Add to Home screen or Install app.</li>
+        <li>Choose Install.</li>
+      </ol>
+    </details>
 
     <details>
       <summary>Setting up AirPods</summary>

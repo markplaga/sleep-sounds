@@ -1,1 +1,59 @@
-{"name":"Sleep sounds","short_name":"Sleep","description":"Endless generated music to fall asleep to.","id":"./","start_url":"./","scope":"./","display":"standalone","background_color":"#1b090c","theme_color":"#2a0f14","icons":[{"src":"icons/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}
+{
+ "name": "Sleep sounds",
+ "short_name": "Sleep",
+ "description": "Endless generated music to fall asleep to.",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "lang": "en",
+ "display": "standalone",
+ "background_color": "#1b090c",
+ "theme_color": "#2a0f14",
+ "categories": [
+  "health",
+  "lifestyle",
+  "music"
+ ],
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "screenshots": [
+  {
+   "src": "icons/shot-phone.png",
+   "sizes": "780x1688",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "Pick a style and press play"
+  },
+  {
+   "src": "icons/shot-wide.png",
+   "sizes": "1280x800",
+   "type": "image/png",
+   "form_factor": "wide",
+   "label": "Styles, timer and sound controls"
+  }
+ ]
+}

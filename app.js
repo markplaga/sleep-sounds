@@ -267,5 +267,23 @@ function moon() {
 show();
 
 window.__sleep = { get info() { return { state, pos, endAt, cur: cur && { t0: cur.t0, len: cur.len, final: cur.final, at: cur.el.currentTime }, next: next && { t0: next.t0, len: next.len, final: next.final }, audible: els.filter(e => !e.paused).length }; }, seek(s) { if (cur) cur.el.currentTime = s; } };
-if ('serviceWorker' in navigator && location.protocol === 'https:') try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch {}
+// ---------- install ----------
+// Android and desktop Chrome hand us a real install prompt. Everywhere else the
+// person has to use the browser's own menu, so show the steps for their phone.
+const installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const embedded = (() => { try { return window.top !== window; } catch { return true; } })();
+if (!installed && !embedded) {
+  const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  let offer = null;
+  $('installIos').hidden = !ios; $('installAndroid').hidden = !/Android/.test(ua);
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); offer = e; $('installNow').hidden = false; $('installAndroid').hidden = true; });
+  addEventListener('appinstalled', () => { $('installNow').hidden = $('installAndroid').hidden = true; });
+  $('installNow').onclick = async () => {
+    if (!offer) return;
+    const o = offer; offer = null; $('installNow').hidden = true; // a prompt can only be used once
+    await o.prompt();
+    if ((await o.userChoice).outcome !== 'accepted') $('installAndroid').hidden = !/Android/.test(ua);
+  };
+}
+if ('serviceWorker' in navigator && !embedded && (location.protocol === 'https:' || location.hostname === 'localhost')) try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch {}
 }

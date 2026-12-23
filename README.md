@@ -5,7 +5,9 @@ styles, a sleep timer with a three-minute fade, and playback that carries on
 with the phone locked. No build step, no dependencies, no recordings.
 
 Run it: `python3 -m http.server 8000`, then open http://localhost:8000.
-Install it: open the hosted page in Safari, Share, Add to Home Screen.
+Install it: https://markplaga.github.io/sleep-sounds/ then, on iPhone, Safari, Share,
+Add to Home Screen; on Android, the Install app button. Works offline after the
+first visit.
 
 | File | Purpose |
 | --- | --- |
