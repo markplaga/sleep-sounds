@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sleep sounds</title>
+<meta name="claude:search" content="A sleep music generator that composes endless soft music and background sound for headphones. Pick one of eight styles such as ocean tide, felt piano or brown noise, set a sleep timer, and adjust the balance and brightness. Dark red night screen with a moon that sets as the timer runs down. Also known as a white noise machine, sleep timer or ambient sound app.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2a0f14">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Fraunces:opsz,wght,SOFT@9..144,300,100&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section id="stage" aria-label="Now playing">
+    <svg id="scene" viewBox="0 0 800 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+    <div id="now">
+      <h1 id="name">Ocean tide</h1>
+      <p id="status" role="status">Tap play, then lock your phone</p>
+    </div>
+    <div id="transport">
+      <button id="play" type="button" aria-label="Play">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path id="playIcon" d="M17 11.5v25a1.5 1.5 0 0 0 2.300 1.270l19.500-12.500a1.500 1.500 0 0 0 0-2.540l-19.500-12.500A1.500 1.500 0 0 0 17 11.500z"/></svg>
+      </button>
+      <button id="fresh" type="button" class="soft">New mix</button>
+      <button id="dim" type="button" class="soft">Dim</button>
+    </div>
+  </section>
+
+  <section id="controls">
+    <h2>Style</h2>
+    <div id="styles" role="group" aria-label="Style"></div>
+
+    <h2>Fade out after</h2>
+    <div id="timers" role="group" aria-label="Fade out after"></div>
+
+    <h2>Sound</h2>
+    <div class="slide"><label for="mix">Balance</label><input id="mix" type="range" min="0" max="100" value="50"><span>Background</span><span>Music</span></div>
+    <div class="slide"><label for="tone">Tone</label><input id="tone" type="range" min="0" max="100" value="50"><span>Darker</span><span>Brighter</span></div>
+    <label class="check" for="soften"><input id="soften" type="checkbox" checked><span>Settle over time<small>Gets quieter, darker and sparser over the first hour</small></span></label>
+
+    <details>
+      <summary>Setting up AirPods</summary>
+      <ul>
+        <li>Turn on Noise Cancellation, then keep the volume low. The background sound only has to cover what gets through, mostly voices and snoring.</li>
+        <li>Set the volume with your phone or by swiping the AirPods stem. Squeeze the stem to pause.</li>
+        <li>In Settings, under your AirPods, turn off Conversation Awareness so talking in your sleep doesn't change the sound.</li>
+        <li>Start playing before you lock the phone. Play, pause and next style also work from the lock screen.</li>
+        <li>For all night, check the battery first. Most AirPods last about 4 to 8 hours with Noise Cancellation on.</li>
+      </ul>
+    </details>
+  </section>
+</main>
+<button id="dark" type="button" hidden aria-label="Wake the screen"><span id="darkText"></span></button>
+<script src="app.js"></script>
+</body>
+</html>
